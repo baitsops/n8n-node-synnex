@@ -1,0 +1,47 @@
+{
+  "name": "n8n-nodes-synnex",
+  "version": "0.1.0",
+  "description": "n8n community node for Synnex Australia Cloud Billing API - fetch invoices and download recon files",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "synnex",
+    "cloud-billing"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/baitsops/n8n-nodes-synnex#readme",
+  "author": {
+    "name": "davidbluearc",
+    "email": "david.wales@blue-arc.com.au"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baitsops/n8n-nodes-synnex.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && copyfiles \"src/nodes/**/*.svg\" dist/",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist/**/*"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/SynnexApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Synnex/Synnex.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "copyfiles": "^2.4.1",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "n8n-workflow": "^1.0.0"
+  }
+}
